@@ -188,6 +188,55 @@ body.pointer-active .cursor-orb{opacity:1}
 @media(max-width:760px){.demo-gallery{grid-template-columns:1fr}.demo-card{min-height:unset}.cursor-orb{display:none}body:before{display:none}}
 @media(prefers-reduced-motion:reduce){.cursor-orb,body:before{display:none}}
 
+
+/* UNIVERSAL MYSTERY THEME + TRUE 16:9 CANVAS */
+:root{
+  --ink:#f5f3ff;--muted:#c3c0d5;--lime:#b8a5ff;
+  --line:rgba(190,178,255,.22);--panel:#171526;
+}
+html,body{width:100%;height:100%;background:#090812}
+.reveal{font-family:'DM Sans',sans-serif;color:var(--ink)}
+.reveal .slides section{
+  background:transparent;
+}
+.reveal .slides section:before{
+  background:
+    radial-gradient(ellipse at 78% 22%,rgba(125,91,205,.22),transparent 34%),
+    radial-gradient(ellipse at 12% 82%,rgba(45,111,145,.17),transparent 38%),
+    radial-gradient(ellipse at 50% 110%,rgba(91,58,153,.12),transparent 42%);
+}
+.reveal .slides section:after{
+  opacity:.18;
+  background-image:linear-gradient(rgba(185,171,232,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(185,171,232,.08) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.reveal h1,.reveal h2,.reveal h3{color:#f7f4ff}
+.accent,.card .num,.metric,.price{color:#c5b5ff;text-shadow:0 0 28px rgba(158,126,255,.25)}
+.eyebrow{color:#c9bbff;border-color:rgba(186,165,255,.32);background:rgba(33,25,58,.55)}
+.eyebrow:before{background:#9de7f4;box-shadow:0 0 14px #9de7f4}
+.card,.demo-card,.visual,.graphic-tile,.process-compare .side{
+  background:linear-gradient(145deg,rgba(46,38,72,.72),rgba(15,17,32,.92));
+  border-color:rgba(190,178,255,.24);
+  box-shadow:0 20px 55px rgba(0,0,0,.25);
+}
+.card:before,.visual:after{border-color:rgba(169,145,255,.22)}
+.step{background:rgba(9,10,23,.58);border-color:rgba(190,178,255,.22)}
+.graphic-tile svg{stroke:#a9e7f2}
+.graphic-arrow,.process-compare .symbol{color:#a9e7f2;text-shadow:0 0 18px rgba(115,213,235,.35)}
+.tag{background:rgba(22,18,39,.6);border-color:rgba(190,178,255,.3);color:#e5defe}
+.footer,.counter{color:#aaa4c4}
+.progressline{background:linear-gradient(90deg,#8062d6,#9de7f4);box-shadow:0 0 18px rgba(151,120,255,.4)}
+.language-switch{background:rgba(14,12,27,.94);border-color:rgba(190,178,255,.25)}
+.language-switch button.active{background:#7056b7;color:#fff}
+.reveal .controls{color:#b8a5ff}
+body:before{background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgba(151,126,255,.15),transparent 68%)}
+.cursor-orb{background:radial-gradient(circle,rgba(150,125,255,.17),rgba(90,202,226,.045) 42%,transparent 72%)}
+.demo-kicker{color:#b8eaf3}
+.demo-result strong{color:#b9eaf2}
+@media(max-width:700px){
+  .reveal .slides section:after{background-size:32px 32px}
+}
+
 </style>
 </head>
 <body>
@@ -480,7 +529,7 @@ document.addEventListener('pointermove', event => {
   });
 });
 
-  const deck = new Reveal({hash:true,slideNumber:false,controls:true,progress:false,transition:'convex',transitionSpeed:'slow',backgroundTransition:'fade',center:false,margin:0.12});
+  const deck = new Reveal({width:1600,height:900,margin:0.07,minScale:0.2,maxScale:1.5,hash:true,slideNumber:false,controls:true,progress:false,transition:'convex',transitionSpeed:'slow',backgroundTransition:'fade',center:false});
   function updateChrome(){
     const total=deck.getTotalSlides(), current=deck.getIndices().h+1;
     document.getElementById('counter').textContent=String(current).padStart(2,'0')+' / '+String(total).padStart(2,'0');
