@@ -3,105 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GOLINK | Interactive Presentation</title>
-  <meta name="description" content="An interactive presentation starter by GOLINK.">
+  <title>GOLINK AI Solution × SQL Accounting</title>
+  <meta name="description" content="Discover how GOLINK AI Solution connects AI with SQL Accounting workflows.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
   <style>
-    :root{--ink:#f5f7fb;--muted:#aab4c5;--lime:#c6f36b;--panel:#151d2b;--line:rgba(255,255,255,.13)}
-    *{box-sizing:border-box}
-    body{background:#080d16}
-    .reveal{font-family:'DM Sans',sans-serif;color:var(--ink);font-size:25px}
+    :root{--ink:#f5f7fb;--muted:#aab4c5;--lime:#c6f36b;--line:rgba(255,255,255,.14);--panel:#151f2e}
+    *{box-sizing:border-box}body{background:#080d16}
+    .reveal{font-family:'DM Sans',sans-serif;color:var(--ink);font-size:24px}
     .reveal .slides{text-align:left}
     .reveal h1,.reveal h2,.reveal h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;text-transform:none;color:var(--ink);font-weight:800}
-    .reveal h1{font-size:2.45em;line-height:1.08}
-    .reveal h2{font-size:1.75em;line-height:1.12;margin-bottom:.45em}
-    .reveal p{color:var(--muted);line-height:1.5}
-    .eyebrow{font-size:.52em;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:1.3em}
-    .accent{color:var(--lime)}
-    .lead{font-size:1.05em;max-width:780px}
-    .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.45em .8em;color:#d9e2ef;font-size:.52em;margin:.25em .3em 0 0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.2em}
-    .card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:22px;min-height:180px}
-    .card .num{font:800 1.6em Manrope;color:var(--lime)}
-    .card h3{font-size:.8em;margin:.55em 0 .35em}
-    .card p{font-size:.57em;margin:0}
-    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
-    .visual{background:radial-gradient(circle at 30% 20%,rgba(198,243,107,.22),transparent 40%),#131d2b;border:1px solid var(--line);border-radius:24px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
-    .visual .bar{height:13px;border-radius:99px;background:#2b394d;margin:13px 0;overflow:hidden}
-    .visual .bar span{display:block;height:100%;background:var(--lime);border-radius:99px}
-    .quote{font:700 1.2em Manrope;line-height:1.3;border-left:4px solid var(--lime);padding-left:22px;color:#edf3fb}
-    .footer{position:fixed;left:32px;bottom:22px;z-index:10;font-size:11px;letter-spacing:.14em;color:#778397}
-    .counter{position:fixed;right:32px;bottom:22px;z-index:10;font-size:12px;color:#aab4c5}
-    .progress{position:fixed;left:0;bottom:0;height:4px;background:var(--lime);width:0;z-index:20;transition:width .25s}
-    .hint{font-size:.48em!important;color:#748198!important;margin-top:2em}
+    .reveal h1{font-size:2.35em;line-height:1.06}.reveal h2{font-size:1.7em;line-height:1.12;margin-bottom:.45em}
+    .reveal h3{font-size:.85em}.reveal p{color:var(--muted);line-height:1.48}
+    .eyebrow{font-size:.5em;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:1.2em}
+    .accent{color:var(--lime)}.lead{font-size:1.02em;max-width:850px}
+    .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.4em .75em;color:#d9e2ef;font-size:.48em;margin:.2em .25em .1em 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1em}
+    .grid.two{grid-template-columns:repeat(2,1fr)}
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:20px;min-height:150px}
+    .card .num{font:800 1.45em Manrope;color:var(--lime)}.card h3{margin:.45em 0 .3em}.card p{font-size:.58em;margin:0}
+    .split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+    .visual{background:radial-gradient(circle at 25% 15%,rgba(198,243,107,.2),transparent 42%),#131d2b;border:1px solid var(--line);border-radius:22px;padding:25px;min-height:270px;display:flex;flex-direction:column;justify-content:center}
+    .step{border:1px solid var(--line);border-radius:13px;padding:12px 16px;margin:7px 0;background:rgba(255,255,255,.035);font-weight:700}
+    .step small{display:block;color:var(--muted);font-size:.62em;font-weight:400;margin-top:3px}
+    .quote{font:700 1.15em Manrope;line-height:1.28;border-left:4px solid var(--lime);padding-left:20px;color:#edf3fb}
+    .metric{font:800 2.4em Manrope;color:var(--lime);line-height:1}
+    .price{font:800 2.4em Manrope;color:var(--lime);line-height:1.1}
+    .bullets{padding-left:1.05em;color:var(--muted);font-size:.75em;line-height:1.55}
+    .bullets li{margin:.35em 0}
+    .hint{font-size:.46em!important;color:#7f8ca1!important;margin-top:1.5em}
+    .footer{position:fixed;left:30px;bottom:20px;z-index:10;font-size:10px;letter-spacing:.14em;color:#778397}
+    .counter{position:fixed;right:30px;bottom:20px;z-index:10;font-size:12px;color:#aab4c5}
+    .progressline{position:fixed;left:0;bottom:0;height:4px;background:var(--lime);width:0;z-index:20;transition:width .25s}
     .reveal .controls{color:var(--lime)}
-    .reveal .progress{color:var(--lime)}
-    @media(max-width:700px){.reveal{font-size:18px}.grid{grid-template-columns:1fr;gap:9px}.card{min-height:unset;padding:15px}.split{grid-template-columns:1fr;gap:18px}.visual{min-height:180px}.footer{left:14px;bottom:12px}.counter{right:14px;bottom:12px}}
+    @media(max-width:700px){.reveal{font-size:18px}.grid,.grid.two{grid-template-columns:1fr;gap:8px}.card{min-height:unset;padding:14px}.split{grid-template-columns:1fr;gap:14px}.visual{min-height:170px;padding:16px}.footer{left:12px;bottom:10px}.counter{right:12px;bottom:10px}.bullets{font-size:.82em}}
   </style>
 </head>
 <body>
-  <div class="reveal">
-    <div class="slides">
-      <section data-background-gradient="linear-gradient(125deg,#080d16 0%,#142238 65%,#263d32 100%)">
-        <div class="eyebrow">GOLINK · Interactive presentation starter</div>
-        <h1>Turn business<br>processes into<br><span class="accent">clear decisions.</span></h1>
-        <p class="lead">A web-based slide experience for explaining software, sharing ideas and helping businesses move forward.</p>
-        <div><span class="tag">SQL Business Software</span><span class="tag">SME Solutions</span><span class="tag">Sabah · Malaysia</span></div>
-        <p class="hint">Use ← → arrow keys, click the controls, or swipe on mobile to navigate.</p>
-      </section>
-      <section>
-        <div class="eyebrow">01 · The business challenge</div>
-        <h2>Running a business creates<br><span class="accent">a lot of moving parts.</span></h2>
-        <div class="grid">
-          <article class="card"><div class="num">01</div><h3>Scattered information</h3><p>Sales, purchases, stock and accounts live in different places.</p></article>
-          <article class="card"><div class="num">02</div><h3>Manual work</h3><p>Repeated data entry takes time and creates avoidable errors.</p></article>
-          <article class="card"><div class="num">03</div><h3>Slow decisions</h3><p>Without timely reports, owners struggle to see what is happening.</p></article>
-        </div>
-      </section>
-      <section>
-        <div class="eyebrow">02 · A connected workflow</div>
-        <div class="split">
-          <div><h2>One connected view of your operations.</h2><p>Bring daily transactions together so teams can work with consistent information and management can make decisions with more confidence.</p><span class="tag">Sales</span><span class="tag">Purchases</span><span class="tag">Inventory</span><span class="tag">Accounting</span></div>
-          <div class="visual"><div class="eyebrow">Illustrative workflow</div><div class="quote">Daily transactions</div><div style="text-align:center;color:#718096">↓</div><div class="quote">Connected business records</div><div style="text-align:center;color:#718096">↓</div><div class="quote">Reports & decisions</div></div>
-        </div>
-      </section>
-      <section>
-        <div class="eyebrow">03 · What better visibility looks like</div>
-        <h2>From raw transactions<br>to useful insight.</h2>
-        <div class="grid">
-          <article class="card"><h3>Cash flow</h3><p>Understand money coming in and going out.</p><div class="bar"><span style="width:82%"></span></div></article>
-          <article class="card"><h3>Stock movement</h3><p>Monitor what is moving and what is staying.</p><div class="bar"><span style="width:64%"></span></div></article>
-          <article class="card"><h3>Business performance</h3><p>Review results with timely management reports.</p><div class="bar"><span style="width:91%"></span></div></article>
-        </div>
-        <p class="hint">Illustrative graphics only. Replace with verified product screenshots and actual customer data before presenting.</p>
-      </section>
-      <section data-background-gradient="linear-gradient(125deg,#111a27,#1c2b25)">
-        <div class="eyebrow">04 · Start a conversation</div>
-        <h1>Make your next<br>business decision<br><span class="accent">with clarity.</span></h1>
-        <p class="lead">Talk to GOLINK about the right business software workflow for your team.</p>
-        <p><span class="tag">GOLINK · SQL Business Software</span></p>
-        <p class="hint">Replace this section with your preferred contact number, QR code or WhatsApp link.</p>
-      </section>
+<div class="reveal"><div class="slides">
+  <section data-background-gradient="linear-gradient(125deg,#080d16 0%,#142238 65%,#263d32 100%)">
+    <div class="eyebrow">GOLINK · SQL Accounting × AI</div>
+    <h1>Your SQL Accounting data.<br>Your business context.<br><span class="accent">A smarter way to work.</span></h1>
+    <p class="lead">Meet GOLINK AI Solution: bringing AI closer to the accounting workflows your team already uses.</p>
+    <span class="tag">12+ years supporting SQL Accounting users</span><span class="tag">AI-assisted workflows</span>
+    <p class="hint">Use ← → keys, on-screen controls or swipe to navigate. Press F for full screen.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">01 · The AI conversation</div>
+    <h2>Everywhere you turn,<br><span class="accent">someone is talking about AI.</span></h2>
+    <div class="grid">
+      <article class="card"><div class="num">01</div><h3>AI assistants</h3><p>Ask questions, draft content and analyse information.</p></article>
+      <article class="card"><div class="num">02</div><h3>AI agents</h3><p>Connect tools and help carry out multi-step tasks.</p></article>
+      <article class="card"><div class="num">03</div><h3>AI automation</h3><p>Reduce repetitive work when the process is clearly defined.</p></article>
     </div>
-  </div>
-  <div class="footer">GOLINK · BUSINESS SOFTWARE</div>
-  <div class="counter" id="counter">01 / 06</div>
-  <div class="progress" id="progress"></div>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
-  <script>
-    const deck = new Reveal({hash:true,slideNumber:false,controls:true,progress:false,transition:'fade',transitionSpeed:'fast',backgroundTransition:'fade',center:false,margin:0.12});
-    deck.initialize().then(() => updateChrome());
-    function updateChrome(){
-      const total=deck.getTotalSlides();
-      const current=deck.getIndices().h+1;
-      document.getElementById('counter').textContent=String(current).padStart(2,'0')+' / '+String(total).padStart(2,'0');
-      document.getElementById('progress').style.width=(current/total*100)+'%';
-    }
-    deck.on('slidechanged',updateChrome);
-  </script>
+    <p class="hint">AI capabilities depend on the tools, permissions and integrations configured.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">02 · The real business question</div>
+    <h2>But how does AI connect<br>to <span class="accent">your business?</span></h2>
+    <div class="split">
+      <div><p class="lead">A clever chatbot is not enough. It needs to understand your data, your process and the result you actually need.</p><p>For an SQL Accounting user, that means working with real business records and familiar tasks, not just asking generic questions.</p></div>
+      <div class="visual"><div class="step">Your business data<small>SQL Accounting records</small></div><div class="step">Your business rules<small>How your team works</small></div><div class="step">Your requested outcome<small>Report, document or action</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">03 · The missing link</div>
+    <h2>AI needs more than a prompt.<br>It needs <span class="accent">business context.</span></h2>
+    <div class="grid">
+      <article class="card"><div class="num">01</div><h3>Understand the data</h3><p>Know which company, records, fields and date range matter.</p></article>
+      <article class="card"><div class="num">02</div><h3>Understand the request</h3><p>Clarify what the user means and what the output should contain.</p></article>
+      <article class="card"><div class="num">03</div><h3>Follow the workflow</h3><p>Use the right steps, permissions and checks before an action.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">04 · Why GOLINK</div>
+    <h2>We already understand<br><span class="accent">the SQL Accounting world.</span></h2>
+    <div class="split">
+      <div><p class="lead">For more than 12 years, GOLINK has been serving SQL Accounting users.</p><p>We understand the day-to-day work behind the software: checking transactions, preparing reports, following up documents and answering management questions.</p></div>
+      <div class="visual"><div class="metric">12+</div><h3>Years of SQL Accounting experience</h3><p>Practical product and workflow knowledge that helps translate business requests into useful AI instructions.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">05 · Before and after</div>
+    <h2>From “Can you check this?”<br>to <span class="accent">an answer in minutes.</span></h2>
+    <div class="grid two">
+      <article class="card"><h3>Before AI assistance</h3><ul class="bullets"><li>Ask a staff member to check.</li><li>Wait for them to open the system.</li><li>Find the right company and records.</li><li>Prepare and send the answer.</li></ul></article>
+      <article class="card"><h3>With GOLINK AI Solution</h3><ul class="bullets"><li>Send a clear request.</li><li>AI retrieves the permitted information.</li><li>It prepares the requested result.</li><li>You review the answer and follow up.</li></ul></article>
+    </div>
+    <p class="hint">Illustrative workflow. Actual response time depends on the request, data volume and connection.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">06 · Outputs you can use</div>
+    <h2>Need a PDF?<br>Need an Excel file?<br><span class="accent">Ask for the format you need.</span></h2>
+    <div class="grid">
+      <article class="card"><div class="num">PDF</div><h3>Shareable reports</h3><p>Prepare a clear document for review or sharing.</p></article>
+      <article class="card"><div class="num">XLSX</div><h3>Working spreadsheets</h3><p>Organise figures into rows, columns and summaries.</p></article>
+      <article class="card"><div class="num">DATA</div><h3>Structured answers</h3><p>Get key information in a format that suits the task.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">07 · Reports your way</div>
+    <h2>Current reports need manual work?<br>Need a view SQL doesn't provide<br><span class="accent">in the format you want?</span></h2>
+    <div class="split">
+      <div><p>Describe the information you want to see, the period, grouping and layout. GOLINK AI Solution can help prepare a customised report from the accessible SQL Accounting data.</p><p>Less time arranging columns. More time understanding the result.</p></div>
+      <div class="visual"><div class="eyebrow">Example report request</div><div class="quote">“Show monthly sales by salesperson, compare this year with last year, and export to Excel.”</div><p class="hint">Example request only. Output depends on available data and configured report logic.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">08 · How setup works</div>
+    <h2>Connect the environment.<br>Keep access <span class="accent">controlled.</span></h2>
+    <div class="visual">
+      <div class="step">1 · SQL Accounting environment<small>Your existing company data stays in its configured environment.</small></div>
+      <div class="step">2 · Sync tool<small>Provides the approved data connection for the solution.</small></div>
+      <div class="step">3 · VPN connection<small>Enables the authorised remote connection where required.</small></div>
+      <div class="step">4 · GOLINK AI Solution<small>Reads permitted data to answer requests and prepare outputs.</small></div>
+    </div>
+    <p class="hint">Access scope, user permissions, network setup, backup and security controls should be confirmed during implementation.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">09 · No need to figure out every AI subscription</div>
+    <h2>ChatGPT? Claude? Usage limits?<br><span class="accent">Which plan should you choose?</span></h2>
+    <div class="split">
+      <div><p class="lead">You don't need to manage multiple AI subscriptions for the workflows included in GOLINK AI Solution.</p><p>GOLINK brings the AI service setup together as part of the solution, so your team can focus on the business task instead of comparing AI packages.</p></div>
+      <div class="visual"><div class="quote">One solution.<br>Business-focused setup.<br>Support from a team that knows SQL Accounting.</div></div>
+    </div>
+    <p class="hint">Included AI services and usage are subject to the agreed package and fair-use limits.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">10 · Live demonstration</div>
+    <h2>Let's see what<br><span class="accent">GOLINK AI Solution can do.</span></h2>
+    <div class="grid">
+      <article class="card"><div class="num">01</div><h3>Open Sales Order</h3><p>Ask for permitted sales order information using a natural-language request.</p></article>
+      <article class="card"><div class="num">02</div><h3>Open Delivery Order</h3><p>Retrieve or prepare delivery order information through the configured workflow.</p></article>
+      <article class="card"><div class="num">03</div><h3>Generate a report</h3><p>Ask a business question and request an output you can review.</p></article>
+    </div>
+    <p class="hint">Demonstrate with a test company or approved records. Confirm details before creating or changing transactions.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">11 · Beyond the office</div>
+    <h2>Need a report while you're away<br>from your desk?</h2>
+    <div class="split">
+      <div><p class="lead">Send a WhatsApp message to request information from your connected SQL Accounting workflow.</p><p>No need to be sitting in front of the office computer for every permitted enquiry.</p><span class="tag">WhatsApp message</span><span class="tag">Remote access</span><span class="tag">Business on the move</span></div>
+      <div class="visual"><div class="eyebrow">Example WhatsApp request</div><div class="step">You · 10:32 AM<small>“Send me yesterday's sales summary for Company A.”</small></div><div class="step">GOLINK AI · 10:33 AM<small>“Preparing the summary. Please review the figures in the attached report.”</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">12 · Type it or say it</div>
+    <h2>Your workflow can start<br>with a message or <span class="accent">your voice.</span></h2>
+    <div class="grid two">
+      <article class="card"><div class="num">⌨</div><h3>Text instruction</h3><p>Type what you need in everyday language. The assistant interprets the request and follows the configured workflow.</p></article>
+      <article class="card"><div class="num">◖</div><h3>Voice instruction</h3><p>Send a voice message when speaking is more convenient. The request is processed where voice input is supported.</p></article>
+    </div>
+    <p class="hint">Clear company names, dates and instructions help reduce misunderstandings. Review important outputs before acting on them.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">13 · What we really provide</div>
+    <h2>We're not simply selling<br>an AI agent.<br><span class="accent">We're helping train AI for your work.</span></h2>
+    <div class="split">
+      <div><p class="lead">Think of GOLINK as your AI training and setup partner.</p><p>We help map your SQL Accounting workflow, define the tasks you want AI to handle, connect the approved data and shape instructions around your business needs.</p></div>
+      <div class="visual"><div class="step">Understand your process</div><div class="step">Configure the connection</div><div class="step">Train the workflow</div><div class="step">Test, refine and support</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">14 · Simple pricing</div>
+    <h2>Start with a setup.<br>Then keep your AI workflow running.</h2>
+    <div class="grid two">
+      <article class="card"><p>One-time setup</p><div class="price">RM3,000</div><p>Initial connection, configuration and workflow setup.</p></article>
+      <article class="card"><p>Monthly subscription</p><div class="price">RM800<span style="font-size:.42em;color:#aab4c5"> / month</span></div><p>Includes up to <strong style="color:#f5f7fb">200 AI messages per day</strong>, subject to the agreed usage policy.</p></article>
+    </div>
+    <p class="hint">Confirm final scope, supported workflows, message definition, fair-use policy and any applicable taxes in the quotation.</p>
+  </section>
+
+  <section data-background-gradient="linear-gradient(125deg,#080d16 0%,#142238 65%,#263d32 100%)">
+    <div class="eyebrow">15 · Let's make AI useful for your business</div>
+    <h1>Don't just use AI.<br><span class="accent">Teach it how your<br>business works.</span></h1>
+    <p class="lead">GOLINK AI Solution × SQL Accounting</p>
+    <p>Turn everyday questions into useful business outputs, with a team that understands your SQL Accounting workflows.</p>
+    <span class="tag">Book a live demonstration</span><span class="tag">Talk to GOLINK</span>
+    <p class="hint">Add your WhatsApp number, contact QR code and sales representative details before sharing with customers.</p>
+  </section>
+</div></div>
+<div class="footer">GOLINK · SQL ACCOUNTING × AI SOLUTION</div>
+<div class="counter" id="counter">01 / 15</div>
+<div class="progressline" id="progressline"></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+  const deck = new Reveal({hash:true,slideNumber:false,controls:true,progress:false,transition:'fade',transitionSpeed:'fast',backgroundTransition:'fade',center:false,margin:0.12});
+  function updateChrome(){
+    const total=deck.getTotalSlides(), current=deck.getIndices().h+1;
+    document.getElementById('counter').textContent=String(current).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+    document.getElementById('progressline').style.width=(current/total*100)+'%';
+  }
+  deck.initialize().then(updateChrome);
+  deck.on('slidechanged',updateChrome);
+</script>
 </body>
 </html>
