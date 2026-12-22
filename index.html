@@ -64,6 +64,51 @@
 .process-compare .symbol{font-size:2.2em;color:var(--lime)}
 @media(max-width:700px){.graphic-tile{width:92px;min-height:88px;padding:8px}.graphic-tile svg{width:32px;height:32px}.graphic-arrow{font-size:1em}.whatsapp-demo{font-size:.72em}.process-compare{gap:5px}.process-compare .side{padding:9px}}
 
+
+/* Motion language inspired by the reference presentation */
+.reveal .slides section{overflow:visible}
+.reveal .slides section.present .eyebrow{animation:glideIn .55s both}
+.reveal .slides section.present h1,
+.reveal .slides section.present h2{animation:titleRise .72s cubic-bezier(.2,.75,.25,1) both}
+.reveal .slides section.present p,
+.reveal .slides section.present .tag,
+.reveal .slides section.present .hint{animation:softAppear .65s .18s both}
+.reveal .slides section.present .card,
+.reveal .slides section.present .graphic-tile,
+.reveal .slides section.present .visual,
+.reveal .slides section.present .process-compare .side{animation:cardFloat .7s cubic-bezier(.2,.75,.25,1) both}
+.reveal .slides section.present .card:nth-child(2),
+.reveal .slides section.present .graphic-tile:nth-child(3){animation-delay:.12s}
+.reveal .slides section.present .card:nth-child(3),
+.reveal .slides section.present .graphic-tile:nth-child(5){animation-delay:.24s}
+.reveal .slides section.present .graphic-tile:nth-child(7){animation-delay:.36s}
+.reveal .slides section.present .step{animation:stepIn .55s both}
+.reveal .slides section.present .step:nth-child(2){animation-delay:.12s}
+.reveal .slides section.present .step:nth-child(3){animation-delay:.24s}
+.reveal .slides section.present .step:nth-child(4){animation-delay:.36s}
+.reveal .slides section.present .graphic-arrow{animation:arrowPulse 1.6s ease-in-out infinite}
+.reveal .slides section.present .visual-chart i{transform-origin:bottom;animation:barGrow .9s cubic-bezier(.2,.7,.2,1) both}
+.reveal .slides section.present .visual-chart i:nth-child(2){animation-delay:.08s}
+.reveal .slides section.present .visual-chart i:nth-child(3){animation-delay:.16s}
+.reveal .slides section.present .visual-chart i:nth-child(4){animation-delay:.24s}
+.reveal .slides section.present .visual-chart i:nth-child(5){animation-delay:.32s}
+.reveal .slides section.present .visual-chart i:nth-child(6){animation-delay:.4s}
+.reveal .slides section.present .whatsapp-demo .sent{animation:chatIn .55s .15s both}
+.reveal .slides section.present .whatsapp-demo .received{animation:chatIn .65s .55s both}
+.reveal .slides section.present .metric,
+.reveal .slides section.present .price{animation:numberPop .7s .2s both}
+.reveal .slides section.present .process-compare .side:last-child{animation-delay:.25s}
+@keyframes glideIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes titleRise{from{opacity:0;transform:translateY(28px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes softAppear{from{opacity:0}to{opacity:1}}
+@keyframes cardFloat{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes stepIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes arrowPulse{0%,100%{opacity:.55;transform:translateX(0)}50%{opacity:1;transform:translateX(5px)}}
+@keyframes barGrow{from{transform:scaleY(.05);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@keyframes chatIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes numberPop{0%{opacity:0;transform:scale(.75)}75%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.reveal .slides section.present *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -270,7 +315,7 @@
     if (button) setLanguage(button.dataset.lang);
   });
 
-  const deck = new Reveal({hash:true,slideNumber:false,controls:true,progress:false,transition:'fade',transitionSpeed:'fast',backgroundTransition:'fade',center:false,margin:0.12});
+  const deck = new Reveal({hash:true,slideNumber:false,controls:true,progress:false,transition:'convex',transitionSpeed:'slow',backgroundTransition:'fade',center:false,margin:0.12});
   function updateChrome(){
     const total=deck.getTotalSlides(), current=deck.getIndices().h+1;
     document.getElementById('counter').textContent=String(current).padStart(2,'0')+' / '+String(total).padStart(2,'0');
