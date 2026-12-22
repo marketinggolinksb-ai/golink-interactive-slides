@@ -298,10 +298,31 @@ body:before{background:radial-gradient(420px circle at var(--pointer-x) var(--po
 .cursor-orb{background:radial-gradient(circle,rgba(108,190,255,.18),rgba(80,145,255,.045) 42%,transparent 72%)}
 .demo-kicker{color:#a9e4ff}.demo-result strong{color:#bceaff}
 
+
+/* PowerPoint-style side navigation */
+.ppt-nav{position:fixed;inset:0;z-index:80;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,2.2vw,34px)}
+.ppt-nav button{pointer-events:auto;width:54px;height:78px;border:1px solid rgba(185,220,255,.32);border-radius:13px;background:rgba(4,18,43,.52);backdrop-filter:blur(12px);color:#e8f5ff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.24);transition:background .2s,border-color .2s,transform .2s,opacity .2s;opacity:.62}
+.ppt-nav button:hover{opacity:1;background:rgba(26,83,150,.72);border-color:rgba(183,226,255,.75);transform:scale(1.06)}
+.ppt-nav button:active{transform:scale(.96)}
+.ppt-nav button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ppt-nav button:disabled{opacity:.12;cursor:default}
+.reveal .controls{display:none!important}
+@media(max-width:700px){.ppt-nav{padding:0 6px}.ppt-nav button{width:38px;height:58px;border-radius:10px;opacity:.55}.ppt-nav button svg{width:20px;height:20px}}
+@media(pointer:coarse){.ppt-nav button{opacity:.78}}
+
 </style>
 </head>
 <body>
-<div class="cursor-orb" aria-hidden="true"></div><div class="reveal"><div class="slides">
+<div class="cursor-orb" aria-hidden="true"></div>
+<div class="ppt-nav" aria-label="Slide navigation">
+ <button id="ppt-prev" type="button" aria-label="Previous slide" title="Previous slide (Shift + Space)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+ </button>
+ <button id="ppt-next" type="button" aria-label="Next slide" title="Next slide (Space)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+ </button>
+</div>
+<div class="reveal"><div class="slides">
   <section data-background-gradient="linear-gradient(125deg,#223746 0%,#345165 58%,#387285 100%)">
     <div class="eyebrow">GOLINK · SQL Accounting × AI</div>
     <h1>Your SQL Accounting data.<br>Your business context.<br><span class="accent">A smarter way to work.</span></h1>
@@ -590,14 +611,23 @@ document.addEventListener('pointermove', event => {
   });
 });
 
-  const deck = new Reveal({width:1600,height:900,margin:0.07,minScale:0.2,maxScale:1.5,hash:true,slideNumber:false,controls:true,progress:false,transition:'convex',transitionSpeed:'slow',backgroundTransition:'fade',center:false});
+  const deck = new Reveal({width:1600,height:900,margin:0.07,minScale:0.2,maxScale:1.5,hash:true,slideNumber:false,controls:true,progress:false,transition:'convex',transitionSpeed:'slow',backgroundTransition:'fade',center:false,keyboard:{32:'next',37:'prev',39:'next',33:'prev',34:'next'}});
   function updateChrome(){
     const total=deck.getTotalSlides(), current=deck.getIndices().h+1;
     document.getElementById('counter').textContent=String(current).padStart(2,'0')+' / '+String(total).padStart(2,'0');
     document.getElementById('progressline').style.width=(current/total*100)+'%';
   }
-  deck.initialize().then(updateChrome);
-  deck.on('slidechanged',updateChrome);
+  deck.initialize().then(()=>{updateChrome();updateNavButtons();});
+  deck.on('slidechanged',()=>{updateChrome();updateNavButtons();});
+
+  document.getElementById('ppt-prev').addEventListener('click',()=>deck.prev());
+  document.getElementById('ppt-next').addEventListener('click',()=>deck.next());
+  function updateNavButtons(){
+    const i=deck.getIndices(), total=deck.getTotalSlides();
+    document.getElementById('ppt-prev').disabled=(i.h===0 && (i.v||0)===0);
+    document.getElementById('ppt-next').disabled=(i.h===total-1);
+  }
+
 </script>
 </body>
 </html>
