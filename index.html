@@ -162,10 +162,36 @@ body{background:#142635}
 .reveal .slides section:nth-child(14) .price{margin:.2em 0}
 @media(max-width:700px){.reveal{font-size:19px}.reveal .slides section{padding:24px 14px}.reveal h1{font-size:2.15em}.reveal h2{font-size:1.55em}.graphic-tile{width:98px;min-height:100px}.visual{min-height:190px;padding:18px}.card{min-height:unset}.reveal .slides section:first-child h1,.reveal .slides section:last-child h1{font-size:2.2em}}
 
+
+/* Pointer-reactive presentation atmosphere */
+:root{--pointer-x:50vw;--pointer-y:50vh}
+body:before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgba(123,202,218,.12),transparent 68%);mix-blend-mode:screen;transition:background .08s linear}
+.cursor-orb{position:fixed;left:0;top:0;width:230px;height:230px;border-radius:50%;pointer-events:none;z-index:49;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(105,181,197,.13),rgba(105,181,197,.035) 42%,transparent 72%);filter:blur(4px);opacity:0;transition:opacity .25s}
+body.pointer-active .cursor-orb{opacity:1}
+.reveal .slides section.present .graphic-tile,.reveal .slides section.present .card,.reveal .slides section.present .visual{transform-style:preserve-3d;transition:transform .22s ease,border-color .25s,box-shadow .25s}
+.demo-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
+.demo-card{position:relative;overflow:hidden;border:1px solid rgba(167,215,226,.26);border-radius:22px;background:linear-gradient(145deg,rgba(59,102,124,.62),rgba(16,36,52,.92));padding:15px;box-shadow:0 18px 44px rgba(0,0,0,.2);min-height:285px}
+.demo-card h3{font-size:.76em;margin:.45em 0}
+.demo-kicker{font-size:.4em;letter-spacing:.14em;text-transform:uppercase;color:#9bd9e0;font-weight:800}
+.demo-chat{margin-top:10px;padding:10px;border-radius:14px;background:#e8efeb;color:#21343a;font-size:.48em;min-height:145px}
+.demo-chat .bubble{padding:9px 11px;margin:5px 0;border-radius:11px;max-width:94%;background:#d4f2c9;color:#203238}
+.demo-chat .bubble.answer{background:#fff;margin-left:auto}
+.demo-file{display:flex;align-items:center;gap:8px;background:#f6f6f6;color:#263943;border-radius:8px;padding:8px;margin-top:7px}
+.demo-file .file-icon{font-size:1.4em;font-weight:900;color:#25865b}
+.demo-result{font-size:.49em;line-height:1.5;color:#e3edf2;margin-top:10px}
+.demo-result strong{color:#a9e0e6}
+.mini-table{width:100%;border-collapse:collapse;font-size:.45em;margin-top:8px;color:#263b47;background:#f7faf9;border-radius:8px;overflow:hidden}
+.mini-table th,.mini-table td{padding:6px 7px;text-align:left;border-bottom:1px solid #dce6e3}
+.mini-table th{background:#dcebe7;color:#294452}
+.rank{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#4b8799;color:white;font-weight:800;margin-right:5px}
+.demo-caption{font-size:.42em!important;color:#9fb6c2!important;margin-top:8px}
+@media(max-width:760px){.demo-gallery{grid-template-columns:1fr}.demo-card{min-height:unset}.cursor-orb{display:none}body:before{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor-orb,body:before{display:none}}
+
 </style>
 </head>
 <body>
-<div class="reveal"><div class="slides">
+<div class="cursor-orb" aria-hidden="true"></div><div class="reveal"><div class="slides">
   <section data-background-gradient="linear-gradient(125deg,#223746 0%,#345165 58%,#387285 100%)">
     <div class="eyebrow">GOLINK · SQL Accounting × AI</div>
     <h1>Your SQL Accounting data.<br>Your business context.<br><span class="accent">A smarter way to work.</span></h1>
@@ -270,14 +296,28 @@ body{background:#142635}
   </section>
 
   <section>
-    <div class="eyebrow">10 · Live demonstration</div>
-    <h2>Let's see what<br><span class="accent">GOLINK AI Solution can do.</span></h2>
-    <div class="grid">
-      <article class="card"><div class="num">01</div><h3>Open Sales Order</h3><p>Ask for permitted sales order information using a natural-language request.</p></article>
-      <article class="card"><div class="num">02</div><h3>Open Delivery Order</h3><p>Retrieve or prepare delivery order information through the configured workflow.</p></article>
-      <article class="card"><div class="num">03</div><h3>Generate a report</h3><p>Ask a business question and request an output you can review.</p></article>
+    <div class="eyebrow">10 · Real business examples</div>
+    <h2>One WhatsApp message.<br><span class="accent">A useful business result.</span></h2>
+    <div class="demo-gallery">
+      <article class="demo-card">
+        <div class="demo-kicker">01 · Sales order</div><h3>Turn a message into an SO</h3>
+        <div class="demo-chat"><div class="bubble">Open SO<br>Item A × 1<br>Item B × 1<br>Discount 5%</div><div class="bubble answer">✓ Sales Order created<div class="demo-file"><span style="background:#c51e4a;color:#fff;padding:5px;border-radius:5px">PDF</span><span>Sales_Order.pdf<br><b>SO-00020</b></span></div></div></div>
+        <div class="demo-result"><strong>Output:</strong> Sales Order PDF generated from the request.</div>
+      </article>
+      <article class="demo-card">
+        <div class="demo-kicker">02 · Sales by item</div><h3>Ask for a report. Get Excel.</h3>
+        <div class="demo-chat"><div class="bubble">Generate sales report by item for December.</div><div class="bubble answer">✓ Report prepared<div class="demo-file"><span class="file-icon">X</span><span>Sales_by_Item.xlsx<br><b>Excel · ready to open</b></span></div></div></div>
+        <div class="demo-result"><strong>Output:</strong> Item, quantity and sales value, grouped for review.</div>
+      </article>
+      <article class="demo-card">
+        <div class="demo-kicker">03 · Outstanding balance</div><h3>Find who owes the most</h3>
+        <div class="demo-chat"><div class="bubble">Who owes me the most money now?</div><div class="bubble answer">Customers with highest outstanding:</div>
+          <table class="mini-table"><tr><th>Rank</th><th>Customer</th><th>Outstanding</th></tr><tr><td>1</td><td>Customer A</td><td>RM10,000</td></tr><tr><td>2</td><td>Customer B</td><td>RM9,030</td></tr></table>
+        </div>
+        <div class="demo-result"><strong>Output:</strong> Ranked balances, overdue status and follow-up clues.</div>
+      </article>
     </div>
-    <p class="hint">Demonstrate with a test company or approved records. Confirm details before creating or changing transactions.</p>
+    <p class="hint">Examples are recreated from your supplied demonstrations. Customer names, contact details and financial figures are masked for public sharing.</p>
   </section>
 
   <section>
@@ -339,6 +379,40 @@ body{background:#142635}
   languageSwitch.innerHTML = '<button type="button" data-lang="en" class="active">English</button><button type="button" data-lang="zh">中文</button>';
   document.body.appendChild(languageSwitch);
   const translations = {"Interactive presentation starter":"互动式演示","Your SQL Accounting data.":"您的 SQL Accounting 数据。","Your business context.":"您的业务情境。","A smarter way to work.":"更智能的工作方式。","Meet GOLINK AI Solution: bringing AI closer to the accounting workflows your team already uses.":"认识 GOLINK AI Solution：将 AI 融入团队日常使用的会计工作流程。","12+ years supporting SQL Accounting users":"超过 12 年 SQL Accounting 服务经验","AI-assisted workflows":"AI 辅助工作流程","Use ← → keys, on-screen controls or swipe to navigate. Press F for full screen.":"使用 ← → 方向键、屏幕控制按钮或滑动切换。按 F 可进入全屏。","The AI conversation":"01 · AI 热潮","Everywhere you turn,":"现在无论走到哪里，","someone is talking about AI.":"大家都在谈论 AI。","AI assistants":"AI 助手","Ask questions, draft content and analyse information.":"回答问题、撰写内容及分析资料。","AI agents":"AI Agent","Connect tools and help carry out multi-step tasks.":"连接工具，协助执行多步骤任务。","AI automation":"AI 自动化","Reduce repetitive work when the process is clearly defined.":"当流程明确时，减少重复工作。","AI capabilities depend on the tools, permissions and integrations configured.":"AI 的能力取决于所配置的工具、权限及系统整合。","The real business question":"02 · 真正的业务问题","But how does AI connect":"但 AI 要如何连接","to ":"到","your business?":"您的业务？","A clever chatbot is not enough. It needs to understand your data, your process and the result you actually need.":"只有聪明的聊天机器人还不够。它必须理解您的数据、工作流程，以及您真正需要的结果。","For an SQL Accounting user, that means working with real business records and familiar tasks, not just asking generic questions.":"对 SQL Accounting 用户而言，这意味着 AI 必须能够处理真实业务记录及熟悉的工作任务，而不只是回答一般问题。","Your business data":"您的业务数据","SQL Accounting records":"SQL Accounting 记录","Your business rules":"您的业务规则","How your team works":"团队的工作方式","Your requested outcome":"您需要的成果","Report, document or action":"报表、文件或操作","The missing link":"03 · 缺少的关键环节","AI needs more than a prompt.":"AI 需要的不只是一个指令。","It needs ":"它需要","business context.":"业务情境。","Understand the data":"理解数据","Know which company, records, fields and date range matter.":"知道相关公司、记录、字段及日期范围。","Understand the request":"理解需求","Clarify what the user means and what the output should contain.":"厘清用户的意思，以及输出应包含什么。","Follow the workflow":"遵循工作流程","Use the right steps, permissions and checks before an action.":"执行操作前，遵循正确步骤、权限及检查。","Why GOLINK":"04 · 为什么选择 GOLINK","We already understand":"我们早已了解","the SQL Accounting world.":"SQL Accounting 的实际运作。","For more than 12 years, GOLINK has been serving SQL Accounting users.":"超过 12 年来，GOLINK 持续为 SQL Accounting 用户提供服务。","We understand the day-to-day work behind the software: checking transactions, preparing reports, following up documents and answering management questions.":"我们了解软件背后的日常工作：检查交易、准备报表、跟进文件，以及回答管理层的问题。","Years of SQL Accounting experience":"SQL Accounting 服务经验","Practical product and workflow knowledge that helps translate business requests into useful AI instructions.":"凭借实际产品及流程经验，将业务需求转化为实用的 AI 指令。","Before and after":"05 · 使用 AI 前后","From “Can you check this?”":"从「可以帮我检查这个吗？」","an answer in minutes.":"几分钟内取得答案。","Before AI assistance":"使用 AI 前","Ask a staff member to check.":"请员工协助检查。","Wait for them to open the system.":"等待员工打开系统。","Find the right company and records.":"寻找正确的公司及记录。","Prepare and send the answer.":"整理并发送答案。","With GOLINK AI Solution":"使用 GOLINK AI Solution","Send a clear request.":"发送清楚的指令。","AI retrieves the permitted information.":"AI 提取获准访问的资料。","It prepares the requested result.":"AI 整理所需的结果。","You review the answer and follow up.":"您检查答案并进行后续跟进。","Illustrative workflow. Actual response time depends on the request, data volume and connection.":"示意流程。实际响应时间取决于需求、数据量及连接状况。","Outputs you can use":"06 · 您可以使用的输出","Need a PDF?":"需要 PDF？","Need an Excel file?":"需要 Excel？","Ask for the format you need.":"直接要求您需要的格式。","Shareable reports":"可分享的报表","Prepare a clear document for review or sharing.":"准备清晰的文件，方便审核或分享。","Working spreadsheets":"可操作的电子表格","Organise figures into rows, columns and summaries.":"将数据整理成行、列及摘要。","Structured answers":"结构化答案","Get key information in a format that suits the task.":"以适合任务的格式取得重点资料。","Reports your way":"07 · 按您的需求制作报表","Current reports need manual work?":"现有报表需要人工整理？","Need a view SQL doesn't provide":"SQL 无法直接提供","in the format you want?":"您想要的报表格式？","Describe the information you want to see, the period, grouping and layout. GOLINK AI Solution can help prepare a customised report from the accessible SQL Accounting data.":"只需说明您想查看的资料、期间、分类及版面。GOLINK AI Solution 可根据获准读取的 SQL Accounting 数据，协助制作客制化报表。","Less time arranging columns. More time understanding the result.":"减少整理栏位的时间，把更多时间用来理解业务结果。","Example report request":"报表指令示例","“Show monthly sales by salesperson, compare this year with last year, and export to Excel.”":"「显示每位销售员的每月销售额，比较今年与去年，并导出为 Excel。」","Example request only. Output depends on available data and configured report logic.":"以上仅为指令示例。实际输出取决于可用数据及已配置的报表逻辑。","How setup works":"08 · 如何安装及设置","Connect the environment.":"连接系统环境。","Keep access ":"同时确保访问权限","controlled.":"受到管控。","SQL Accounting environment":"SQL Accounting 系统环境","Your existing company data stays in its configured environment.":"现有公司数据保留在原本配置的环境中。","Sync tool":"同步工具","Provides the approved data connection for the solution.":"为解决方案提供获准的数据连接。","VPN connection":"VPN 连接","Enables the authorised remote connection where required.":"在需要时建立授权的远程连接。","GOLINK AI Solution":"GOLINK AI Solution","Reads permitted data to answer requests and prepare outputs.":"读取获准访问的数据，以回答需求及准备输出。","Access scope, user permissions, network setup, backup and security controls should be confirmed during implementation.":"实施时须确认访问范围、用户权限、网络设置、备份及安全管控。","No need to figure out every AI subscription":"09 · 不必烦恼各种 AI 订阅配套","ChatGPT? Claude? Usage limits?":"ChatGPT？Claude？使用额度？","Which plan should you choose?":"应该选择哪一个配套？","You don't need to manage multiple AI subscriptions for the workflows included in GOLINK AI Solution.":"使用 GOLINK AI Solution 所包含的工作流程时，您无需自行管理多个 AI 订阅。","GOLINK brings the AI service setup together as part of the solution, so your team can focus on the business task instead of comparing AI packages.":"GOLINK 将 AI 服务配置整合在解决方案中，让团队专注于业务任务，而不是比较各种 AI 配套。","One solution.":"一个整合方案。","Business-focused setup.":"以业务需求为核心的设置。","Support from a team that knows SQL Accounting.":"由熟悉 SQL Accounting 的团队提供支援。","Included AI services and usage are subject to the agreed package and fair-use limits.":"所包含的 AI 服务及使用量，须遵守双方确认的配套及合理使用限制。","Live demonstration":"10 · 现场示范","Let's see what":"现在来看看","GOLINK AI Solution can do.":"GOLINK AI Solution 能做到什么。","Open Sales Order":"开启销售订单","Ask for permitted sales order information using a natural-language request.":"使用日常语言指令，查询获准访问的销售订单资料。","Open Delivery Order":"开启送货单","Retrieve or prepare delivery order information through the configured workflow.":"通过已配置的流程，提取或准备送货单资料。","Generate a report":"生成报表","Ask a business question and request an output you can review.":"提出业务问题，并要求生成可供检查的输出。","Demonstrate with a test company or approved records. Confirm details before creating or changing transactions.":"请使用测试公司或获准记录进行示范。创建或修改交易前，务必确认资料。","Beyond the office":"11 · 不在办公室也能处理","Need a report while you're away":"不在办公桌前，","from your desk?":"也需要查看报表？","Send a WhatsApp message to request information from your connected SQL Accounting workflow.":"通过 WhatsApp 发送讯息，即可从已连接的 SQL Accounting 工作流程查询资料。","No need to be sitting in front of the office computer for every permitted enquiry.":"不必每次查询都坐在办公室电脑前操作。","WhatsApp message":"WhatsApp 讯息","Remote access":"远程访问","Business on the move":"随时随地处理业务","Example WhatsApp request":"WhatsApp 指令示例","You · 10:32 AM":"您 · 上午 10:32","“Send me yesterday's sales summary for Company A.”":"「发送 Company A 昨天的销售摘要给我。」","GOLINK AI · 10:33 AM":"GOLINK AI · 上午 10:33","“Preparing the summary. Please review the figures in the attached report.”":"「正在准备摘要。请检查附件报表中的数据。」","Type it or say it":"12 · 打字或语音指令","Your workflow can start":"您的工作流程可以从","with a message or ":"一则讯息或","your voice.":"您的语音开始。","Text instruction":"文字指令","Type what you need in everyday language. The assistant interprets the request and follows the configured workflow.":"使用日常语言输入您的需求。AI 助手会理解指令，并按照已配置的工作流程执行。","Voice instruction":"语音指令","Send a voice message when speaking is more convenient. The request is processed where voice input is supported.":"说话更方便时，可发送语音讯息。在支持语音输入的情况下，系统会处理您的需求。","Clear company names, dates and instructions help reduce misunderstandings. Review important outputs before acting on them.":"清楚说明公司名称、日期及指令，有助减少误解。采取行动前，请检查重要输出。","What we really provide":"13 · 我们真正提供的价值","We're not simply selling":"我们不只是销售","an AI agent.":"一个 AI Agent。","We're helping train AI for your work.":"我们协助训练 AI，让它理解您的工作。","Think of GOLINK as your AI training and setup partner.":"您可以把 GOLINK 视为 AI 训练及设置伙伴。","We help map your SQL Accounting workflow, define the tasks you want AI to handle, connect the approved data and shape instructions around your business needs.":"我们协助梳理 SQL Accounting 工作流程、定义希望 AI 处理的任务、连接获准的数据，并根据业务需求设计指令。","Understand your process":"了解您的流程","Configure the connection":"配置数据连接","Train the workflow":"训练工作流程","Test, refine and support":"测试、优化及支援","Simple pricing":"14 · 简单透明的价格","Start with a setup.":"先进行一次性设置。","Then keep your AI workflow running.":"之后持续使用 AI 工作流程。","One-time setup":"一次性设置费","Initial connection, configuration and workflow setup.":"初始连接、系统配置及工作流程设置。","Monthly subscription":"每月订阅费","Includes up to ":"每天最多包含 "," AI messages per day":" 则 AI 讯息",", subject to the agreed usage policy.":"，并须遵守双方确认的使用政策。","Confirm final scope, supported workflows, message definition, fair-use policy and any applicable taxes in the quotation.":"请在报价单中确认最终服务范围、支持的工作流程、讯息计算方式、合理使用政策及适用税项。","Let's make AI useful for your business":"15 · 让 AI 真正为您的业务创造价值","Don't just use AI.":"不要只是使用 AI。","Teach it how your":"让它学习您的","business works.":"业务如何运作。","Book a live demonstration":"预约现场示范","Talk to GOLINK":"联系 GOLINK","Add your WhatsApp number, contact QR code and sales representative details before sharing with customers.":"分享给客户前，请加入 WhatsApp 号码、联络二维码及销售代表资料。","SQL ACCOUNTING × AI SOLUTION":"SQL ACCOUNTING × AI 解决方案"};
+
+  Object.assign(translations,{
+    "Real business examples":"真实业务示例",
+    "One WhatsApp message.":"一则 WhatsApp 讯息。",
+    "A useful business result.":"即可取得实用的业务成果。",
+    "01 · Sales order":"01 · 销售订单",
+    "Turn a message into an SO":"通过讯息创建销售订单",
+    "Open SO":"开启销售订单",
+    "Item A × 1":"商品 A × 1",
+    "Item B × 1":"商品 B × 1",
+    "Discount 5%":"折扣 5%",
+    "✓ Sales Order created":"✓ 销售订单已创建",
+    "Sales_Order.pdf":"Sales_Order.pdf",
+    "Output:":"输出：",
+    "Sales Order PDF generated from the request.":"根据指令生成销售订单 PDF。",
+    "02 · Sales by item":"02 · 按商品销售报告",
+    "Ask for a report. Get Excel.":"要求报表，取得 Excel。",
+    "Generate sales report by item for December.":"生成 12 月按商品分类的销售报告。",
+    "✓ Report prepared":"✓ 报告已准备好",
+    "Sales_by_Item.xlsx":"Sales_by_Item.xlsx",
+    "Excel · ready to open":"Excel · 可打开",
+    "Item, quantity and sales value, grouped for review.":"整理商品、数量及销售额，方便审核。",
+    "03 · Outstanding balance":"03 · 未收账款",
+    "Find who owes the most":"找出欠款最多的客户",
+    "Who owes me the most money now?":"目前哪位客户欠款最多？",
+    "Customers with highest outstanding:":"未收余额最高的客户：",
+    "Customer":"客户",
+    "Outstanding":"未收余额",
+    "Customer A":"客户 A",
+    "Customer B":"客户 B",
+    "Ranked balances, overdue status and follow-up clues.":"按余额排名，并查看逾期状态及跟进线索。",
+    "Examples are recreated from your supplied demonstrations. Customer names, contact details and financial figures are masked for public sharing.":"根据您提供的示范重新制作。公开展示时已隐藏客户名称、联络资料及财务数字。"
+  });
+
   const textNodes = [];
   const walker = document.createTreeWalker(document.querySelector('.slides'), NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
@@ -367,6 +441,44 @@ body{background:#142635}
     const button = event.target.closest('button[data-lang]');
     if (button) setLanguage(button.dataset.lang);
   });
+
+
+// Cursor-following spotlight and subtle pointer tilt on desktop.
+const cursorOrb = document.querySelector('.cursor-orb');
+let pointerFrame = 0;
+window.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  document.body.classList.add('pointer-active');
+  if (pointerFrame) cancelAnimationFrame(pointerFrame);
+  pointerFrame = requestAnimationFrame(() => {
+    document.documentElement.style.setProperty('--pointer-x', event.clientX + 'px');
+    document.documentElement.style.setProperty('--pointer-y', event.clientY + 'px');
+    if (cursorOrb) {
+      cursorOrb.style.left = event.clientX + 'px';
+      cursorOrb.style.top = event.clientY + 'px';
+    }
+    const target = event.target.closest('.graphic-tile, .demo-card, .card');
+    document.querySelectorAll('.pointer-tilt').forEach(el => el.classList.remove('pointer-tilt'));
+    if (target && window.matchMedia('(pointer:fine)').matches) {
+      const box = target.getBoundingClientRect();
+      const dx = (event.clientX - box.left) / box.width - .5;
+      const dy = (event.clientY - box.top) / box.height - .5;
+      target.style.transform = 'perspective(850px) rotateY(' + (dx * 5) + 'deg) rotateX(' + (-dy * 5) + 'deg) translateY(-3px)';
+    }
+  });
+});
+window.addEventListener('pointerout', event => {
+  if (event.relatedTarget === null) document.body.classList.remove('pointer-active');
+});
+window.addEventListener('pointerover', event => {
+  if (event.pointerType === 'mouse') document.body.classList.add('pointer-active');
+});
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  document.querySelectorAll('.graphic-tile,.demo-card,.card').forEach(el => {
+    if (!el.contains(event.target)) el.style.transform = '';
+  });
+});
 
   const deck = new Reveal({hash:true,slideNumber:false,controls:true,progress:false,transition:'convex',transitionSpeed:'slow',backgroundTransition:'fade',center:false,margin:0.12});
   function updateChrome(){
