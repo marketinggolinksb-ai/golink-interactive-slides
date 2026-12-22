@@ -310,6 +310,26 @@ body:before{background:radial-gradient(420px circle at var(--pointer-x) var(--po
 @media(max-width:700px){.ppt-nav{padding:0 6px}.ppt-nav button{width:38px;height:58px;border-radius:10px;opacity:.55}.ppt-nav button svg{width:20px;height:20px}}
 @media(pointer:coarse){.ppt-nav button{opacity:.78}}
 
+
+/* Fix full-slide galaxy background: paint the entire Reveal viewport */
+html,body{min-height:100%;background:#02091c!important}
+.reveal-viewport{background:#02091c!important;overflow:hidden}
+.reveal-viewport:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+ radial-gradient(ellipse 68% 34% at 50% 43%,rgba(255,244,232,.22),transparent 38%),
+ radial-gradient(ellipse 82% 48% at 50% 45%,rgba(89,161,255,.38),transparent 64%),
+ radial-gradient(ellipse 92% 62% at 50% 48%,rgba(25,77,168,.34),transparent 72%),
+ radial-gradient(ellipse at 82% 14%,rgba(39,113,210,.18),transparent 36%),
+ linear-gradient(180deg,#020718 0%,#061a40 52%,#02091c 100%);
+}
+.reveal{background:transparent!important}
+.reveal .slides{background:transparent!important}
+.reveal .slides section{background:transparent!important;min-height:100%;isolation:isolate}
+.reveal .slides section:before{content:none!important}
+.reveal .slides section:after{z-index:0;pointer-events:none}
+.reveal .slides section>*{position:relative;z-index:1}
+
 </style>
 </head>
 <body>
@@ -323,7 +343,7 @@ body:before{background:radial-gradient(420px circle at var(--pointer-x) var(--po
  </button>
 </div>
 <div class="reveal"><div class="slides">
-  <section data-background-gradient="linear-gradient(125deg,#223746 0%,#345165 58%,#387285 100%)">
+  <section>
     <div class="eyebrow">GOLINK · SQL Accounting × AI</div>
     <h1>Your SQL Accounting data.<br>Your business context.<br><span class="accent">A smarter way to work.</span></h1>
     <p class="lead">Meet GOLINK AI Solution: bringing AI closer to the accounting workflows your team already uses.</p>
